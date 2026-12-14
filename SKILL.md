@@ -15,7 +15,7 @@ Danh mục block chi tiết: xem [blocks.md](blocks.md). Đoạn LISP hỗ trợ
 - **Không rõ hoặc các nguồn mâu thuẫn → hỏi, không tự sáng tạo.** Vẽ xong mỗi bản vẽ phải soát rồi mới sang bản tiếp theo.
 - Đầu dự án chạy `tools/kiem_tra_ban_ve.lsp` (chỉ đọc) để đối chiếu layer thật với bảng mẫu.
 
-## 0B. Môi trường ZWCAD và dự án NVH Trần Hưng Đạo (rà soát 2026-11-27, cập nhật 2026-12-01)
+## 0B. Môi trường ZWCAD và dự án NVH Trần Hưng Đạo (rà soát 2026-11-27, cập nhật 2026-12-14)
 - ZWCAD 2026, MCP `autocad-mcp` (File IPC, thư mục `C:\tools\zwcad mcp`, IPC `C:\temp`); `system execute_lisp` chạy được; các hàm `vla-*`, `entmakex` mà helpers dùng đều có (chưa chạy thử lệnh tạo đối tượng).
 - Thường mở nhiều tab → **trước mỗi lần ghi** kiểm tra `(kt:guard "02. Ban ve.dwg")`. Chỉ lưu khi được yêu cầu.
 - Biến hệ thống: `LTSCALE=1` (đường tim đặt linetype scale **500** ở 1:100, **không đổi LTSCALE**), `DIMLAYER="S-DIM"` (lệnh DIM tay sẽ ra layer lạ → luôn gán `G-Dim`), `HPLAYER=G-Hatch`, `DIMFXLON=0`.
@@ -79,7 +79,7 @@ Danh mục block chi tiết: xem [blocks.md](blocks.md). Đoạn LISP hỗ trợ
 - Gối kèo (người dùng tự sửa trên `mc vi keo nvh`, 01/12): bản đế 220x12mm trên mặt dầm; bu lông neo chữ U (block `22222` trong block kèo, tỷ lệ 0.8, 2 nhánh cách tim ±60, đai ốc + long đen, neo xuống trong dầm khoảng 300mm); sườn gia cường dày 6mm, cao 80 tại tim gối, có đường hàn tam giác hai bên; bản mã gối gọn (gối giữa: cạnh đứng thấp, hai cạnh vát lên đỉnh ngang khoảng +4.710).
 - Kèo NVH sau khi người dùng sửa: không còn thanh đứng ở u 950/15550; thanh đứng đầu tiên ở u 1800/14700. Không tự vẽ lại block này; **không chạy `nvh_kt08_keo2.lsp`** (sẽ xoá phần người dùng đã sửa). Bản chi tiết kèo lấy theo block hiện tại.
 
-## 0F. Bổ sung đến 01/12/2026: hồ sơ NVH, cửa, mặt đứng, KT:02
+## 0F. Bổ sung đến 04/12/2026: hồ sơ NVH, cửa, mặt đứng, KT:02
 
 ### Danh mục tờ và khung (NVH)
 | Tờ | Nội dung | y khung |
@@ -145,16 +145,16 @@ Thứ tự làm: các mặt bằng nội thất, lát sàn, trần, định vị
 - Khu bảng tên: cắt qua tường (tường 110 và 220 nét cắt), không vẽ sàn mái bảng tên.
 - Block: `mb tuong se no nvh` (G-Cat), `mb san se no nvh`, `mb keo xa go nvh`.
 
-### MB lát sàn (KT:20, chốt 01/12)
+### MB lát sàn (KT:22, chốt 01/12)
 - Hội trường, sân khấu, sảnh chính, hành lang: gạch ceramic 600x1200mm, cạnh dài theo chiều dài phòng. Kho, âm thanh: ceramic 600x600mm.
 - Tam cấp, đường dốc: đá tự nhiên dày 20mm, màu theo phối cảnh.
 - Viên định vị (**đã duyệt**): viên nguyên tại góc phòng sát giao tường trục 2 với trục B hoặc E, cạnh cửa; hành lang đông bắt đầu ở đỉnh đường dốc sát tường trục 6; viên cắt dồn về phía đối diện, giữ cả các viên cắt nhỏ.
 - **Bậc lên sân khấu, bậc và chân cửa đi: luôn hỏi phương án cho từng vị trí trước khi vẽ.** PA1: lát gạch như phòng trong nhà. PA2: ốp đá tách không gian, cùng loại đá với tam cấp, màu sẫm.
-- Trình bày theo tờ mẫu lát sàn (người dùng đặt cạnh KT:20): khung, trục, tường, dim 2 lớp; không cửa. Ký hiệu vật liệu hình thoi đánh số (block `ghi chu 1` chép từ tờ mẫu, chèn G-Others, 1.107 ở 1:100); cốt `Coskhac` từng khu; viên định vị = ô gạch chéo X (G-Manh) + 2 dim, không chữ, không đường dẫn; "GHI CHÚ:" góc dưới trái liệt kê ký hiệu và ô X. Mạch gạch hatch `_USER` hai phương, gốc trùng góc viên định vị; đá hatch theo mục "Đá tam cấp hai màu" (G-Hatch). Block `mb lat san t1 nvh`.
+- Trình bày theo tờ mẫu lát sàn (người dùng đặt cạnh tờ lát sàn): khung, trục, tường, dim 2 lớp; không cửa. Ký hiệu vật liệu hình thoi đánh số (block `ghi chu 1` chép từ tờ mẫu, chèn G-Others, 1.107 ở 1:100); cốt `Coskhac` từng khu; viên định vị = ô gạch chéo X (G-Manh) + 2 dim, không chữ, không đường dẫn; "GHI CHÚ:" góc dưới trái liệt kê ký hiệu và ô X. Mạch gạch hatch `_USER` hai phương, gốc trùng góc viên định vị; đá hatch theo mục "Đá tam cấp hai màu" (G-Hatch). Block `mb lat san t1 nvh`.
 - Phương án PA1 (lát gạch) tại cửa giữa hai cỡ gạch: lấy gạch của phòng to hơn (phòng chính); giữa hành lang và phòng: lấy gạch trong phòng.
 - ZWCAD: gốc mạch `_USER` đặt bằng `entmod` nhóm 43, 44 sau `vla-evaluate` (`vla-put-origin` không tác dụng).
 
-### MB trần (KT:21, chốt 01/12)
+### MB trần (KT:23, chốt 01/12)
 - Phòng có trần: trần nhôm thả 600x600mm, cốt đều +4.000 (hội trường và sân khấu liền một mảng). Hành lang, sảnh: không đóng trần (sàn BTCT hạ đáy dầm).
 - Trình bày như MB lát sàn (ký hiệu hình thoi, cốt, GHI CHÚ); block `mb tran t1 nvh`.
 - Chia tấm (chốt 01/12, thay cách cân giữa): cùng hướng chia và cùng góc xuất phát với gạch nền của phòng, chia từ góc ra. Mảng trần liền (hội trường + sân khấu) lấy một gốc theo phòng chính.
@@ -169,7 +169,7 @@ Thứ tự làm: các mặt bằng nội thất, lát sàn, trần, định vị
 - Bậu cửa sổ, phào/chỉ đắp quanh cửa, nét thấy tường qua lỗ cửa sổ thuộc phần xây: nằm trong block tường (block con `chi cua so S1 nvh`, `chi cua di D1/D2/D3 nvh`). Block cửa chỉ thể hiện cửa (khung, cánh, kính).
 - Cửa đi: một nét ngang ở mép ngoài khi từ nhà chính ra sảnh, hiên; giữa các phòng trong nhà chỉ có nét ngang khi hạ cốt.
 
-### MB định vị cửa (KT:22, chốt 01/12)
+### MB định vị cửa (KT:24, chốt 01/12)
 - Theo tờ mẫu, thêm một hàng dim định vị cửa trong cùng: qua trục, mép lỗ cửa, hai mép ngoài.
 - Cửa trên tường trong không dim được ra ngoài thì dim tại chỗ, đặt phía không vướng cánh mở (chờ duyệt).
 
@@ -183,9 +183,30 @@ Thứ tự làm: các mặt bằng nội thất, lát sàn, trần, định vị
 - NVH chọn **PA2** cho cả bậc lên sân khấu, bậc 300 và mọi ngưỡng cửa: đá AR-CONC 0.8, biên G-Manh, trong block lát sàn; gạch không lan vào lỗ cửa. Công trình khác vẫn phải hỏi PA.
 - Má tam cấp trên mặt bằng lát sàn hatch đá. Ghi chú lát sàn có dòng "toàn bộ chân tường ốp cao 120mm, trừ khi có chỉ định khác của chủ đầu tư".
 - Mặt đứng: ốp chân tường, bồn, đế cột, mặt hông đường dốc và bậc dùng AR-CONC theo màu đá (đen 0.8, đỏ 1.6), không dùng AR-SAND.
-- Lan can đường dốc (theo ảnh mẫu): gờ bê tông cao 100 (rộng 100, đặt trong mép hở của dốc), M200 đá 4x6 theo ghi chú mẫu; thép ống mạ kẽm D40, tay vịn trên và thanh giữa, khe 360/360 đo vuông góc mặt dốc (đỉnh cách mặt dốc 900); trụ đứng cách đầu dốc 55, khoảng thông trụ khoảng 1460 (NVH: 6 trụ, thông 1430). Gờ layer G-Thay, thép layer G-Noithat; WIPEOUT trong block để che nét sau. Mỗi hướng nhìn một block, chèn vào block mặt bằng tường, mặt đứng, mặt cắt nhìn thấy.
+- Lan can đường dốc (theo ảnh mẫu): **bỏ gờ chân** để thoát nước, chỉ làm lan can ở mép ngoài (thay cho phương án gờ bê tông cao 100 trước đó); NVH kéo dài thêm 5850; thép ống mạ kẽm D40, tay vịn trên và thanh giữa, khe 360/360 đo vuông góc mặt dốc (đỉnh cách mặt dốc 900); trụ đứng cách đầu dốc 55, khoảng thông trụ khoảng 1460 (NVH: 6 trụ, thông 1430). Thép layer G-Noithat; WIPEOUT trong block để che nét sau. Mỗi hướng nhìn một block, chèn vào block mặt bằng tường, mặt đứng, mặt cắt nhìn thấy. Không áp yêu cầu QCVN 10 (người dùng chốt).
 - Cấu tạo đường dốc (đã duyệt): granite khò nhám 20 / vữa XM M75 20 / BT M200 đá 1x2 100 / BT lót M100 100 / cát đầm chặt / đất tự nhiên.
 - Đổi cốt sân: rà cả điểm chân dim (dim mặt đứng không tự bám theo block).
+
+## 0G. Thao tác qua MCP (rút ra đến 01/12/2026)
+- Người dùng có thể đang mở file khác (vd. Form_cad.dwg): LISP đã nạp và biến mất theo; kiểm tra `DWGNAME`, hỏi trước khi chuyển bản vẽ.
+- File vừa ghi qua công cụ commit có thể vẫn là bản cũ: đổi tên file mới và kiểm tra `vl-file-size` trước khi `load`.
+- Soát chi tiết gần: khi người dùng chia 2 viewport, `zoom_window` của MCP và `ZOOM` trong LISP đều sai. Dùng `(vla-zoomwindow (vlax-get-acad-object) (vlax-3d-point x1 y1 0.0) (vlax-3d-point x2 y2 0.0))` kèm `include_screenshot` (viewport phải gần vuông, cửa sổ khoảng 3400×5200 là vừa), kết quả trả 1.
+- Người dùng hay chuyển tab: **trước mỗi lần ghi** kiểm tra `DWGNAME`, `CTAB`, `CMDACTIVE`; sai tab thì nhờ chuyển, không ghi.
+- Ghi đè file `.lsp` rồi nạp ngay: kiểm tra dung lượng file trước khi `load` (file vừa ghi có thể chưa kịp cập nhật).
+- Phiên không có shell trên máy người dùng: đọc file bằng công cụ stage, ghi bằng công cụ commit.
+- Đọc định nghĩa block ra txt: nạp `tools/dump_block.lsp`, gọi `(d:run (list "ten block") "duong_dan.txt")`.
+- `execute_lisp` trả chuỗi tiếng Việt có thể báo timeout dù lệnh đã chạy: trả về số, cờ hoặc mã ký tự; kiểm tra trước khi chạy lại.
+- `ssget` quét toàn bản vẽ dùng `"_X"`; bộ lọc toạ độ của ZWCAD không đáng tin (hatch, polyline lớn vẫn lọt) → lọc lại bằng `vla-getboundingbox` hoặc duyệt `entnext`.
+- Block có wipeout làm `vlax-for` lỗi (GetIDsOfName) → đọc định nghĩa bằng `tblsearch` + `entnext`.
+- Sao chép ký hiệu mẫu: `handent` → `vla-copy` → `vla-move`, bọc trong `vla-startundomark`/`endundomark`.
+- Tạo hatch bên trong định nghĩa block: dùng `vla-addhatch` với danh sách đỉnh phẳng. XCLIP gọi qua `command`.
+- Script dài chia thành nhiều bước (`k:s1`, `k:s2`…) để không quá thời gian của `execute_lisp`.
+- Đọc bản vẽ khác đang mở (vd. Form_cad) qua `vla-get-documents`, không cần chuyển tab.
+- Sửa script dựng tờ: ghi file mới đặt tên `_v2`, `_v3`, chờ vài giây rồi kiểm `vl-file-size` mới nạp. Nếu lỡ chạy bản sai: xoá đúng các đối tượng của tờ đó (duyệt `entnext` từ khung, kiểm toạ độ nằm trong vùng tờ) rồi chạy bản mới; không xoá theo cửa sổ chọn.
+- Script dựng bản vẽ đã chạy thì **không chạy lại** (sinh trùng hoặc ghi đè phần người dùng đã sửa).
+- Người dùng tự sửa bản vẽ giữa các phiên: đọc lại hiện trạng trước khi sửa tiếp.
+- Sửa biên hatch bằng `entmod` hoặc `vla-evaluate` trên ZWCAD làm mẫu tính lại theo hệ mét: hatch tường ANSI31 cũ (tỷ lệ ghi 250) phải đặt lại tỷ lệ 250/25.4 = 9.8425 rồi soát bằng ảnh.
+- Đổi kích thước hoặc vị trí cửa: sửa cả lỗ tường trong block tường (nét cắt và hatch), rồi soát đoạn tường nào mất hatch.
 
 ## 0H. Tờ chi tiết giai đoạn 2 (KT:10, 12, 13; người dùng chốt 01/12/2026)
 - **Tỷ lệ:** chi tiết cùng 1:50; vừa khổ thì cho mẫu số nhỏ hơn (cột 1:25, tam cấp 1:50). Mặt cắt chỉ vẽ vùng cần thể hiện, không vẽ cả nhà. Trích phóng 1:10 vẽ ở 2.5 lần với dim LinearScaleFactor 0.4. Dim style `A3-25` (1:25), `A3-50` (1:50); chân dim hàng trong 150, hàng ngoài 125 ở A3-25.
@@ -202,21 +223,34 @@ Thứ tự làm: các mặt bằng nội thất, lát sàn, trần, định vị
 - **Lỗi hay gặp:** ký hiệu cắt đè dim thì dời theo bbox; dim lệch đè nét khung thì đổi chiều dim; chữ A/B/C của trích chi tiết đánh liền mạch giữa các tờ (xin người dùng xác nhận).
 - **Quy trình:** hỏi người dùng các điểm tự chọn trước khi vẽ (chia tờ, tỷ lệ, cấu tạo); sinh LISP bằng Python (chuỗi Việt `\\U+XXXX`); soát từng vùng bằng ảnh; tự soát lỗi layer (mọi đối tượng trong vùng tờ thuộc `G-*`, trừ `Plot_box`); chỉ lưu khi người dùng yêu cầu.
 
-## 0G. Thao tác qua MCP (rút ra đến 01/12/2026)
-- Người dùng có thể đang mở file khác (vd. Form_cad.dwg): LISP đã nạp và biến mất theo; kiểm tra `DWGNAME`, hỏi trước khi chuyển bản vẽ.
-- File vừa ghi qua công cụ commit có thể vẫn là bản cũ: đổi tên file mới và kiểm tra `vl-file-size` trước khi `load`.
-- Soát chi tiết gần: khi người dùng chia 2 viewport, `zoom_window` của MCP và `ZOOM` trong LISP đều sai. Dùng `(vla-zoomwindow (vlax-get-acad-object) (vlax-3d-point x1 y1 0.0) (vlax-3d-point x2 y2 0.0))` kèm `include_screenshot` (viewport phải gần vuông, cửa sổ khoảng 3400×5200 là vừa), kết quả trả 1.
-- Người dùng hay chuyển tab: **trước mỗi lần ghi** kiểm tra `DWGNAME`, `CTAB`, `CMDACTIVE`; sai tab thì nhờ chuyển, không ghi.
-- Ghi đè file `.lsp` rồi nạp ngay: kiểm tra dung lượng file trước khi `load` (file vừa ghi có thể chưa kịp cập nhật).
-- Phiên không có shell trên máy người dùng: đọc file bằng công cụ stage, ghi bằng công cụ commit.
-- Đọc định nghĩa block ra txt: nạp `tools/dump_block.lsp`, gọi `(d:run (list "ten block") "duong_dan.txt")`.
-- `execute_lisp` trả chuỗi tiếng Việt có thể báo timeout dù lệnh đã chạy: trả về số, cờ hoặc mã ký tự; kiểm tra trước khi chạy lại.
-- `ssget` quét toàn bản vẽ dùng `"_X"` kèm điều kiện toạ độ.
-- Sửa script dựng tờ: ghi file mới đặt tên `_v2`, `_v3`, chờ vài giây rồi kiểm `vl-file-size` mới nạp. Nếu lỡ chạy bản sai: xoá đúng các đối tượng của tờ đó (duyệt `entnext` từ khung, kiểm toạ độ nằm trong vùng tờ) rồi chạy bản mới; không xoá theo cửa sổ chọn.
-- Script dựng bản vẽ đã chạy thì **không chạy lại** (sinh trùng hoặc ghi đè phần người dùng đã sửa).
-- Người dùng tự sửa bản vẽ giữa các phiên: đọc lại hiện trạng trước khi sửa tiếp.
-- Sửa biên hatch bằng `entmod` hoặc `vla-evaluate` trên ZWCAD làm mẫu tính lại theo hệ mét: hatch tường ANSI31 cũ (tỷ lệ ghi 250) phải đặt lại tỷ lệ 250/25.4 = 9.8425 rồi soát bằng ảnh.
-- Đổi kích thước hoặc vị trí cửa: sửa cả lỗ tường trong block tường (nét cắt và hatch), rồi soát đoạn tường nào mất hatch.
+## 0I. Cách làm việc với người dùng (tổng hợp 14/12/2026)
+- Làm xong mỗi việc hoặc khi cần người dùng trả lời: gửi thông báo đẩy về điện thoại.
+- Đã được trả lời rõ thì làm luôn, không hỏi lại cùng câu hỏi.
+- Hội thoại dài: nhắc sang chat mới; trước đó ghi file bàn giao ngắn gọn, đủ để làm tiếp (NVH: `claude/00-Ban-giao-doc-truoc.md`).
+- Mặt cắt: mặc định đề xuất **nhìn về nửa nhà còn lại dài hơn**, vẫn hỏi để người dùng chốt.
+- Người dùng tự sửa bản vẽ hoặc block: đọc hiện trạng, không ghi đè.
+
+## 0J. Mái, sê nô và kết cấu mái NVH (chốt 30/11 – 01/12/2026; số liệu riêng công trình, toạ độ so với gốc A1)
+### Mái tôn
+- Tường chắn 220 trên trục A, F, 1, 6; hai đầu hồi tường thẳng trục.
+- Mái tôn y từ A−310 đến F+310, đầu hồi dừng ở mép ngoài tường (x −110..19610). Hai mép mái bằng nhau: nóc tại y 8250, i=16%, mỗi mái dài 8560.
+- Tôn úp nóc rộng 400; tôn diềm đầu hồi rộng 200 mỗi bên.
+### Sê nô
+- Mép đua đo từ mặt ngoài tường nhà: 800; phía trên trục 6 và sảnh trục A: 1400. Không đua theo SketchUp.
+- Điểm giật cách trục 2, 5, C ra ngoài 910. Tường sê nô dày 220 (nét thấy mép 0, nét khuất 100, nét thấy 320).
+- Dầm nổi rộng 220 chỉ ở đoạn đua rộng (trục 2–5 phía A; C–F phía trục 6), ống chờ ngang D60 đặt giữa đoạn dầm nhìn thấy.
+- 10 ống D90 trong cột giả (A1, A2, A5, A6, F1–F6), lệch tim cột 190 theo cả x và y. Sảnh và hành lang bắc: sàn BTCT hạ đáy dầm, không trần, ống chờ tràn D60 tại A2, A5, F2–F6.
+### Mái bảng tên
+- Tường trước và 2 hông: tường 110 xây trên sê nô (trước y −1410..−1300; hông x 3090..3200 và 16300..16410). Tường trong 220 thẳng hàng tường sê nô phía A (y −810..−590). Hai mặt phía trước của tường ngoài và trong cách nhau 600.
+- Sàn BTCT dày 100, rộng 13100 (x 3200..16300), dốc 2 phía, nóc tại x 9750. Đỉnh mái +7.300 (cao 2,5 m từ đỉnh sê nô).
+- Đỉnh tường trong = đường mái offset đứng lên 750, chạm +4.800 tại x 1240 và 18260.
+### Cao độ
+- Đỉnh dầm mái +4.500 (dầm cao 400, đáy +4.100). Sàn sê nô dày 120, mặt sàn +4.220. Đỉnh tường bao sê nô +4.800. Nóc mái tôn +6.100.
+- Tường trục A, F xây bao cao 200 từ đỉnh dầm, đỉnh chéo theo mái, nằm dưới tôn.
+### Kết cấu mái
+- Vì kèo trên đỉnh cột trục 2–5, suốt A–F (gối tại A, B, E, F). Trục 1, 6 là tường thu hồi, giằng đỉnh 220×100.
+- Xà gồ 50×100×1.8mm, khoảng cách 1000–1200 làm tròn 10 (NVH: 1020). Tôn xốp; trần nhôm thả 600×600 cốt +4.000.
+- Sân khấu cao +0.450, miệng sân khấu đỉnh +4.500; lanh tô BTCT 220×150.
 
 ## Lưu trữ skill
 - Bản trên máy: `05. Skill ve\autocad-kien-truc\`; bản trong Claude: skill `autocad-kien-truc`.
