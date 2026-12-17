@@ -46,6 +46,12 @@ Danh mục block chi tiết: xem [blocks.md](blocks.md). Đoạn LISP hỗ trợ
   - Khi sửa chỉ động vào đúng lớp người dùng yêu cầu, không xóa hay sửa các lớp khác. Lệnh xóa theo vùng phải liệt kê dim trúng trước và so với số dự kiến (từng quét trúng 9 dim thay vì 2).
   - Dim tầng sau theo tầng đã dim trước đó, chỉ bổ sung chỗ còn thiếu.
   - Ví dụ nhà anh Dương, tầng 2: chuỗi trái từ trên xuống 220 (tường trục B), 440, 280, 400, 280, 3660 (đến mép gờ ban công dưới), 220 (tường trục A); chuỗi trên thêm 220, 880, 400 theo mép ban công và vách; chuỗi dưới thêm 220, 110, 500, 670 theo mép cửa sổ; bên phải tách 1290 thành 980 và 310 tại đáy hộp kỹ thuật, giữ 220. Chuỗi ngoài cùng 14200 (trên, dưới) và 5500 (trái, phải) giữ nguyên.
+- **Dim trong nhà trên mặt bằng tường xây (chốt 17/12/2026; ngoại lệ có điều kiện của quy tắc "không dim bên trong hình"):**
+  - Dim thêm các vị trí tường, thang, cửa hành lang trong nhà còn chưa có kích thước; lấy điểm từ nét G-Thay, G-Cat, G-Manh, G-Nho.
+  - Đường dim trong nhà đặt cách tường 1,5 lần baseline spacing (1,5 × DIMDLI; ở A3-100 là 750).
+  - Chỉ dim đủ, tránh dim nhiều gây rối; ô đã có kích thước thì không dim lại.
+  - Cầu thang: dim bề rộng bậc và chiều dài bậc (dạng số bậc × bề rộng bậc, chiều dài từng vế, chiều rộng vế và chiếu nghỉ).
+  - Chỉ thêm ở mặt bằng tường xây; mặt bằng nội thất không dim.
 - **Cắt chân dim** (khoảng từ đường dim đến gốc đường gióng, tính theo baseline spacing DIMDLI): hàng trong cùng **1,2** (600 ở A3-100), các hàng ngoài **1,0** (500); 3 hàng 600/500/500, 2 hàng 600/500, 1 hàng 600. Hàng trong phải cách mép hình ngoài cùng hơn 600; thiếu chỗ thì dời cả các hàng dim, đầu trục, ký hiệu cắt ra xa. Dim cửa đặt giữa cửa trên mặt đứng không có chân. `kt:cutdim` gọi riêng cho từng hàng.
 - Chữ dim đoạn nhỏ bị chồng: đẩy sang phía kia đường dim (lệch 176) hoặc ra ngoài chuỗi.
 - **Chữ:** khoảng hở giữa 2 dòng chữ, giữa chữ với `Coskhac` = 0,5 htext (110 ở A3-100). Chữ, cốt không chạm hàng dim, chân dim.
