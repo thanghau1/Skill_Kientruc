@@ -12,6 +12,7 @@ Danh mục block chi tiết: xem [blocks.md](blocks.md). Đoạn LISP hỗ trợ
 ## 0A. Nguyên tắc chung (ưu tiên cao nhất)
 - **Bản vẽ đang làm là chuẩn.** Layer, dim, block, tỷ lệ ký hiệu lấy theo bảng mẫu và bản vẽ có sẵn của dự án; quy tắc nhà phố ở mục 5 chỉ áp dụng khi người dùng bảo dùng.
 - Chỉ vẽ trên layer **`G-*`** có sẵn.
+- Mỗi lần sửa bản vẽ CPXD nhà anh Dương có quy tắc mới: ghi vào file quy tắc bổ sung, cuối dự án gộp vào skill này (chốt 16/12/2026). Quy tắc CPXD ở mục "Dự án CPXD nhà anh Dương".
 - **Không rõ hoặc các nguồn mâu thuẫn → hỏi, không tự sáng tạo.** Vẽ xong mỗi bản vẽ phải soát rồi mới sang bản tiếp theo.
 - Đầu dự án chạy `tools/kiem_tra_ban_ve.lsp` (chỉ đọc) để đối chiếu layer thật với bảng mẫu.
 
@@ -251,6 +252,53 @@ Thứ tự làm: các mặt bằng nội thất, lát sàn, trần, định vị
 - Vì kèo trên đỉnh cột trục 2–5, suốt A–F (gối tại A, B, E, F). Trục 1, 6 là tường thu hồi, giằng đỉnh 220×100.
 - Xà gồ 50×100×1.8mm, khoảng cách 1000–1200 làm tròn 10 (NVH: 1020). Tôn xốp; trần nhôm thả 600×600 cốt +4.000.
 - Sân khấu cao +0.450, miệng sân khấu đỉnh +4.500; lanh tô BTCT 220×150.
+
+## Dự án CPXD nhà anh Dương (chốt 16/12/2026, cập nhật 17/12/2026)
+Bản vẽ: `CPXD nha a Duong.dwg` (khung `khung cap phep`, gốc trên-trái, mặt bằng 1:50; 4 tờ 1:75: mặt đứng B-A, mặt đứng 1-5, cắt 1-1, cắt A-A). Quy tắc mới hơn thay quy tắc cũ; khi trùng thì chỉ giữ một.
+
+### Số liệu công trình
+- Trục đứng x (tầng 1) = 74149, 77589, 81049, 83469, 86629; trục B y = −249116, A y = −254396; tường 220; mặt tiền ở đầu trục 1; mặt đứng 1-5 nhìn từ phía A.
+- Cốt: sàn −0.300; phòng làm việc −0.150; trong ±0.000; T2 sau +3.050 / trước +3.650; T3 sau +6.650 / trước +7.250; mái +10.850; sàn nổi trang trí mái +11.500, dày 230; lan can mái cao 600; WC, sàn, ban công hạ 300; sàn dày 120; dầm 220×450.
+- Cách xử lý cốt lệch tầng: ranh giới lệch tầng nằm ở ô thang từ trục 3 đến trục 4; phần sau và phần trước lấy cốt riêng như trên, mỗi phần dim và ghi Coskhac theo cốt của chính nó.
+
+### Mặt đứng
+- Mặt đứng 1-5: tường kín, chỉ vẽ nét bao ngoài, giữ đủ 5 trục. Không có thang lên mái (mái đóng kín ở ô thang).
+- Ký hiệu trục `ky hieu truc` 0.6 trên G-Thay, chỉ ở vai trục ngoài; không vẽ đường trục G-Tim; không dùng ký hiệu mặt bằng.
+
+### Coskhac mặt đứng, mặt cắt
+- Dùng block `Coskhac` (Visibility "Mat dung, Mat cat"), thuộc tính +22.00, tỷ lệ 0.66 (mặt cắt 0.825), mốc trái dùng tỷ lệ X âm.
+- Chữ thuộc tính style `Thang - Tieu De`, layer G-Text, width 0.8; không dùng tag +24.000 của trạng thái mặt bằng (chữ đè lên biểu tượng, bị ngược).
+- Lệch chữ theo tỷ lệ |sx|: mốc trái dx = −868·|sx|, mốc phải dx = +38·|sx|, dy = +240·|sx|.
+- Cốt 0 viết `%%p0.000` (không dùng `%%c`).
+- Hàm `kt:cosmd` (chèn Coskhac mặt đứng/mặt cắt) chưa có trong helpers.lsp của repo (chỉ có `kt:cos` cho mặt bằng, tag +24.000); dùng đúng các thông số ở trên. Khi có mã hàm thì thêm vào helpers.lsp.
+
+### Mặt cắt (mẫu A-A)
+1. Dưới sàn tầng 1 mỗi nhịp giữa mặt tường: 3 chữ nhật kín G-Cat + hatch G-Hatch: bê tông 100 (AR-CONC s0.2), cát 200 (CATTHO s15), đất 550 (HOUND s10 góc 45); tổng sâu 850. Đáy đất thẳng một đường, không giật bậc dù các nhịp lệch cốt sàn (nhịp thấp hơn thì giảm bề dày lớp đất).
+2. Block `mb gm` (G-Manh, sx = −1) tại mỗi trục ở cốt sàn: rộng 220, sâu 850; nhịp có sàn thấp hơn thì scale Y để đáy móng bằng đáy đất. Không vẽ sàn bê tông 120 + dầm móng riêng.
+3. Tường cắt: LWPOLYLINE G-Cat + hatch ANSI31 s10. Sàn, dầm các tầng: LWPOLYLINE G-Betong, không hatch (không dùng G-Cat cho bê tông cắt).
+4. Dầm sàn bị cắt là nét G-Betong: các dải liên tục cao 330 dưới đáy sàn, chạy nối giữa các trục, bao quanh ban công và lỗ thang. Dầm dưới tường dọc lệch vào phòng khách/WC, không lệch ra hành lang.
+5. Sân ngoài nhà: không có line G-Cat tại cốt sàn ngoài nhà; chỉ bê tông 100 + đất bên dưới, cùng cốt −0.300, nhô ra 500 tính từ mặt tường. Nếu có bậc tam cấp thì kéo dài thêm đúng chiều dài bậc.
+6. Lưới trục: trục đứng và trục ngang cao độ từng tầng đều G-Tim, ltscale entity (group 48) = 15 (không để 375). Trục ngang cao độ phải đủ cho mọi tầng (A-A đã bổ sung +3.050, +6.650 và sửa +10.850 từ 375 xuống 15). Mặt cắt dóng thẳng theo trục mặt bằng.
+7. Bóng trục `ky hieu truc` sx = −0.75, cách đường đất khoảng 2588 phía dưới.
+8. Ban công: sàn 120 + dầm biên 220×450 G-Betong (không hatch); lan can = thanh đứng G-Thay cách 100, cao 1100, 2 thanh ngang trên cùng. Sàn nổi trang trí mái dày 230 cũng G-Betong, không G-Cat.
+9. Hatch bằng `vla-addhatch` type 1 + `appendouterloop`, rồi `evaluate`.
+
+### Cầu thang
+- Cầu thang U 2 vế song song: chỉ có T1→T2 và T2→T3, không có thang lên mái.
+- Phía A đầu thang: 2 chiếu nghỉ vuông 850×850 + 2 bậc nhỏ rộng 250 ở giữa; vế rộng 850, mặt bậc 250.
+- Cao bậc = cao tầng / số bậc (làm tròn, bậc trên cùng là phần dư), ví dụ 3050/17 ≈ 179.4 làm tròn 180, bậc trên cùng 170. Phân bố bậc đang là giả định của Claude: T1→T2 chia 7+3+7, T2→T3 chia 8+3+9; cần người dùng duyệt.
+- Mặt cắt thang theo mẫu: mỗi bậc là LWPOLYLINE kín 4 đỉnh (hoặc LINE) layer G-Thay, KHÔNG G-Cat, KHÔNG G-Betong; có nét dọc và lan can G-Thay. Bố cục cột: trái 850, 2 bậc nhỏ 250 giữa, phải 850; tay vịn là đường xiên G-Thay cao +900 so với mũi bậc, kèm 2 trụ đứng.
+- Mặt cắt dọc theo vế thang (như 1-1): bậc thang là các LINE chuyển từ G-Cat sang G-Thay; sàn chiếu nghỉ giữ G-Betong.
+- Ranh giới lệch tầng là ô thang từ trục 3 đến trục 4.
+
+### Chưa làm
+- Dải CHAU-01 s10 cao 100 đầu/chân tường, nét thấy gần/xa chiếu từ mặt bằng, cửa (G-Cua/G-Kinh), chuỗi kích thước.
+- Phân bố số bậc thang 7+3+7 (T1→T2) và 8+3+9 (T2→T3) là giả định đã dùng khi vẽ.
+
+### Mẹo ZWCAD dự án này
+- `execute_lisp` treo nếu kết quả chứa ký tự non-ASCII; không dùng `let`/`entsel`; `ssget` window trả nil, dùng `"_X"` rồi tự lọc toạ độ; chữ căn giữa đọc toạ độ ở group 11.
+- Ảnh chụp đen thui = cửa sổ ZWCAD bị thu nhỏ: `(vla-put-windowstate (vlax-get-acad-object) 3)` rồi zoom lại.
+- Chưa QSAVE bản vẽ; không lưu khi chưa được yêu cầu.
 
 ## Lưu trữ skill
 - Bản trên máy: `05. Skill ve\autocad-kien-truc\`; bản trong Claude: skill `autocad-kien-truc`.
