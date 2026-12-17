@@ -48,7 +48,7 @@ Danh mục block chi tiết: xem [blocks.md](blocks.md). Đoạn LISP hỗ trợ
   - Ví dụ nhà anh Dương, tầng 2: chuỗi trái từ trên xuống 220 (tường trục B), 440, 280, 400, 280, 3660 (đến mép gờ ban công dưới), 220 (tường trục A); chuỗi trên thêm 220, 880, 400 theo mép ban công và vách; chuỗi dưới thêm 220, 110, 500, 670 theo mép cửa sổ; bên phải tách 1290 thành 980 và 310 tại đáy hộp kỹ thuật, giữ 220. Chuỗi ngoài cùng 14200 (trên, dưới) và 5500 (trái, phải) giữ nguyên.
 - **Dim trong nhà trên mặt bằng tường xây (chốt 17/12/2026; ngoại lệ có điều kiện của quy tắc "không dim bên trong hình"):**
   - Dim thêm các vị trí tường, thang, cửa hành lang trong nhà còn chưa có kích thước; lấy điểm từ nét G-Thay, G-Cat, G-Manh, G-Nho.
-  - Đường dim trong nhà đặt cách tường 1,5 lần baseline spacing (1,5 × DIMDLI; ở A3-100 là 750).
+  - Đường dim trong nhà đặt cách tường 1,2 lần baseline spacing (1,2 × DIMDLI; ở A3-100 là 600).
   - Chỉ dim đủ, tránh dim nhiều gây rối; ô đã có kích thước thì không dim lại.
   - Cầu thang: dim bề rộng bậc và chiều dài bậc (dạng số bậc × bề rộng bậc, chiều dài từng vế, chiều rộng vế và chiếu nghỉ).
   - Chỉ thêm ở mặt bằng tường xây; mặt bằng nội thất không dim.
