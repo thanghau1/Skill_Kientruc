@@ -300,6 +300,20 @@ Bản vẽ: `CPXD nha a Duong.dwg` (khung `khung cap phep`, gốc trên-trái, m
 - Ảnh chụp đen thui = cửa sổ ZWCAD bị thu nhỏ: `(vla-put-windowstate (vlax-get-acad-object) 3)` rồi zoom lại.
 - Chưa QSAVE bản vẽ; không lưu khi chưa được yêu cầu.
 
+## Danh mục hồ sơ kiến trúc cần có (người dùng chốt 17/12/2026)
+Mỗi công trình làm đúng đủ các nhóm bản vẽ dưới đây; lập danh mục tờ theo đúng số lượng này rồi mới vẽ (số tờ cụ thể chốt với người dùng theo từng dự án).
+1. Bìa, danh mục bản vẽ.
+2. Tổng mặt bằng định vị công trình.
+3. Mặt bằng tường xây các tầng: tầng 1, 2, 3, ... (mỗi tầng một tờ).
+4. Mặt bằng mái.
+5. Mặt đứng trước, mặt đứng 2 bên; mặt đứng sau chỉ làm nếu được yêu cầu.
+6. Mặt cắt 1-1, 2-2, A-A, B-B; ngoài ra có thể bố trí thêm mặt cắt tại vị trí do người dùng chọn. Trên mặt cắt có thể trích một số chi tiết nếu cần thiết.
+7. Chi tiết: cầu thang, WC, ban công, lan can, mái, giếng trời, lỗ thăm mái, trụ trang trí (nếu có).
+8. Mặt bằng nội thất, mặt bằng lát nền, mặt bằng trần, mặt bằng định vị cửa cho các tầng; mặt bằng chống thấm chỉ làm nếu được yêu cầu.
+9. Bảng thống kê cửa, chi tiết cửa.
+- Khi làm việc trên bản vẽ nhiều tab/bên: bản vẽ đang làm là bên phải, bản vẽ công trình mẫu bên trái (nhà anh Dương, chốt 17/12/2026); kiểm tra `DWGNAME` trước khi ghi.
+- Dim mặt bằng tường xây tầng sau dựa theo tầng đã dim trước đó, chỉ bổ sung chỗ còn thiếu.
+
 ## Lưu trữ skill
 - Bản trên máy: `05. Skill ve\autocad-kien-truc\`; bản trong Claude: skill `autocad-kien-truc`.
 - Repo GitHub: `thanghau1/Skill_Kientruc` (công khai). **Chỉ đẩy lên khi người dùng yêu cầu.**
