@@ -52,6 +52,7 @@ Danh mục block chi tiết: xem [blocks.md](blocks.md). Đoạn LISP hỗ trợ
   - Chỉ dim đủ, tránh dim nhiều gây rối; ô đã có kích thước thì không dim lại.
   - Cầu thang: dim bề rộng bậc và chiều dài bậc (dạng số bậc × bề rộng bậc, chiều dài từng vế, chiều rộng vế và chiếu nghỉ).
   - Chỉ thêm ở mặt bằng tường xây; mặt bằng nội thất không dim.
+  - Gợi ý đã duyệt (17/12/2026): (1) dim trong nhà của mỗi phòng đặt về cùng một phía (trái hoặc dưới) để các chuỗi thẳng hàng giữa các tầng; (2) mỗi phòng tối đa 2 dim (rộng, dài thông thủy), chỉ thêm khi lệch trục hoặc có bậc; (3) cửa hành lang dim khẩu độ và khoảng cách từ mép cửa đến tường gần nhất; (4) ô thang, chiếu nghỉ dim thông thủy để đối chiếu mặt cắt; (5) soát bằng ảnh sau khi dim, không dim đè chữ tên phòng hay nét cửa.
 - **Cắt chân dim** (khoảng từ đường dim đến gốc đường gióng, tính theo baseline spacing DIMDLI): hàng trong cùng **1,2** (600 ở A3-100), các hàng ngoài **1,0** (500); 3 hàng 600/500/500, 2 hàng 600/500, 1 hàng 600. Hàng trong phải cách mép hình ngoài cùng hơn 600; thiếu chỗ thì dời cả các hàng dim, đầu trục, ký hiệu cắt ra xa. Dim cửa đặt giữa cửa trên mặt đứng không có chân. `kt:cutdim` gọi riêng cho từng hàng.
 - Chữ dim đoạn nhỏ bị chồng: đẩy sang phía kia đường dim (lệch 176) hoặc ra ngoài chuỗi.
 - **Chữ:** khoảng hở giữa 2 dòng chữ, giữa chữ với `Coskhac` = 0,5 htext (110 ở A3-100). Chữ, cốt không chạm hàng dim, chân dim.
