@@ -38,7 +38,14 @@ Danh mục block chi tiết: xem [blocks.md](blocks.md). Đoạn LISP hỗ trợ
 ## 0C. Quy ước người dùng chốt 30/11/2026 (ưu tiên hơn mọi số cũ trong file này)
 - **Khi có thay đổi liên quan đến skill (quy ước mới, sửa quy ước, mẹo thao tác), nhắc người dùng lưu vào skill.**
 - **Lớp dim:** ngoài cùng = một dim tổng, mép ngoài cùng đến mép ngoài cùng; giữa = trục + các mép ngoài; trong cùng = chi tiết tường, nét thấy, nét khuất (không bắt buộc qua trục, phải kết thúc ở 2 mép ngoài). Mặt bằng: lớp ngoài và giữa đến mép tường, mép cột ngoài; ốp cột đua thêm chỉ dim ở lớp trong. Không dim bên trong hình mặt bằng (kể cả mặt bằng mái). Phào chỉ phức tạp: chỉ dim tổng, chi tiết vẽ bản riêng. Cách lớp = DIMDLI (500 ở A3-100).
-- **Dim lớp 1 (lớp trong cùng, gần nét tường nhất) ở mặt bằng tường xây (chốt 17/12/2026, đính chính từ "lớp 3"):** dim vào các vị trí nét tường G-Cat và nét thấy G-Thay, không dim vào trục, dim cả ra hết phần đua ngoài ban công. Hộp kỹ thuật chỉ dim 1 bao ngoài.
+- **Dim lớp 1 (lớp trong cùng, gần nét tường nhất) ở mặt bằng tường xây (chốt 17/12/2026, đính chính từ "lớp 3"):**
+  - Chỉ dim trên mặt bằng tường xây; không dim ở mặt bằng nội thất (dim nhầm sang tờ nội thất thì xóa, dim lại đúng tờ).
+  - Dim vào các vị trí nét tường G-Cat và nét thấy G-Thay (mép cửa, vách); không dim vào trục.
+  - Dim hết phần đua ngoài ban công; dim cả gờ ban công và gờ tường chân lan can; tường dày 220 ở trục A và B có dim riêng 220.
+  - Hộp kỹ thuật chỉ dim 1 bao ngoài (không chia nhỏ bên trong).
+  - Khi sửa chỉ động vào đúng lớp người dùng yêu cầu, không xóa hay sửa các lớp khác. Lệnh xóa theo vùng phải liệt kê dim trúng trước và so với số dự kiến (từng quét trúng 9 dim thay vì 2).
+  - Dim tầng sau theo tầng đã dim trước đó, chỉ bổ sung chỗ còn thiếu.
+  - Ví dụ nhà anh Dương, tầng 2: chuỗi trái từ trên xuống 220 (tường trục B), 440, 280, 400, 280, 3660 (đến mép gờ ban công dưới), 220 (tường trục A); chuỗi trên thêm 220, 880, 400 theo mép ban công và vách; chuỗi dưới thêm 220, 110, 500, 670 theo mép cửa sổ; bên phải tách 1290 thành 980 và 310 tại đáy hộp kỹ thuật, giữ 220. Chuỗi ngoài cùng 14200 (trên, dưới) và 5500 (trái, phải) giữ nguyên.
 - **Cắt chân dim** (khoảng từ đường dim đến gốc đường gióng, tính theo baseline spacing DIMDLI): hàng trong cùng **1,2** (600 ở A3-100), các hàng ngoài **1,0** (500); 3 hàng 600/500/500, 2 hàng 600/500, 1 hàng 600. Hàng trong phải cách mép hình ngoài cùng hơn 600; thiếu chỗ thì dời cả các hàng dim, đầu trục, ký hiệu cắt ra xa. Dim cửa đặt giữa cửa trên mặt đứng không có chân. `kt:cutdim` gọi riêng cho từng hàng.
 - Chữ dim đoạn nhỏ bị chồng: đẩy sang phía kia đường dim (lệch 176) hoặc ra ngoài chuỗi.
 - **Chữ:** khoảng hở giữa 2 dòng chữ, giữa chữ với `Coskhac` = 0,5 htext (110 ở A3-100). Chữ, cốt không chạm hàng dim, chân dim.
