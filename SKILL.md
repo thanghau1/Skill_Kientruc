@@ -270,7 +270,7 @@ Bản vẽ: `CPXD nha a Duong.dwg` (khung `khung cap phep`, gốc trên-trái, m
 - Chữ thuộc tính style `Thang - Tieu De`, layer G-Text, width 0.8; không dùng tag +24.000 của trạng thái mặt bằng (chữ đè lên biểu tượng, bị ngược).
 - Lệch chữ theo tỷ lệ |sx|: mốc trái dx = −868·|sx|, mốc phải dx = +38·|sx|, dy = +240·|sx|.
 - Cốt 0 viết `%%p0.000` (không dùng `%%c`).
-- Hàm `kt:cosmd` (chèn Coskhac mặt đứng/mặt cắt) chưa có trong helpers.lsp của repo (chỉ có `kt:cos` cho mặt bằng, tag +24.000); dùng đúng các thông số ở trên. Khi có mã hàm thì thêm vào helpers.lsp.
+- Hàm `kt:cosmd x y val side` (side "L" hoặc "R"; scale mặc định 0.66, mặt cắt đặt `*kt-cosmd-sc*` = 0.825) trong helpers.lsp chèn Coskhac theo đúng thông số trên. Không dùng `kt:cos` (tag +24.000 chỉ cho mặt bằng). CHƯA CHẠY THỬ trong ZWCAD: thử một mốc trước khi chèn hàng loạt, tên Visibility/tag có thể cần chỉnh.
 
 ### Mặt cắt (mẫu A-A)
 1. Dưới sàn tầng 1 mỗi nhịp giữa mặt tường: 3 chữ nhật kín G-Cat + hatch G-Hatch: bê tông 100 (AR-CONC s0.2), cát 200 (CATTHO s15), đất 550 (HOUND s10 góc 45); tổng sâu 850. Đáy đất thẳng một đường, không giật bậc dù các nhịp lệch cốt sàn (nhịp thấp hơn thì giảm bề dày lớp đất).

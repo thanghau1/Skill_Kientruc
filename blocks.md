@@ -14,7 +14,7 @@ Nội thất luôn chèn **scale 1** (kích thước thật) — chỉ ký hiệ
 | `A$C402D573F` | `01` = số chi tiết, `KT-00` = số bản vẽ | Ký hiệu trích chi tiết |
 | `doorname` | `D1`, `DIMENSION` = "2000x2000", `SILL` = "+0.000" | Tag cửa đi (dự án NVH: dùng cho cả cửa sổ) |
 | `vlc` | `N1` = "S1" | Tag cửa sổ / vách (dự án NVH: **không** dùng cho cửa; dùng làm ký hiệu lớp cấu tạo M, S, N) |
-| `Coskhac` | `+24.000` = giá trị cao độ (vd "+0.000", "-0.150") | Cao độ, Visibility "Mat bang". Dùng `kt:cos`, luôn điền giá trị |
+| `Coskhac` | `+24.000` = giá trị cao độ (vd "+0.000", "-0.150") | Cao độ, Visibility "Mat bang". Dùng `kt:cos`, luôn điền giá trị. Mặt đứng/mặt cắt dùng `kt:cosmd` (tag `+22.00`, Visibility "Mat dung, Mat cat") |
 | `Bo tri thep san` | `KHT`=8, `DKT`="%%C10a200" | Thép sàn (layer 0 trong mẫu, chèn scale 100); động L1, L3, L4, L5, D1, D2, Chieu cao chu |
 | `_ArchTick`, `_Dot` | — | Mũi tên dim (hệ thống) |
 

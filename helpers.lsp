@@ -339,4 +339,28 @@
     (foreach a (vlax-invoke (vlax-ename->vla-object e) 'GetAttributes) (vla-put-TextString a val)))
   e)
 
+;; Coskhac cho MAT DUNG / MAT CAT (KHONG dung kt:cos, tag +24.000 chi cho Mat bang).
+;; side "L" (mocc trai, sx am) hoac "R"; val vd "+3.050" hoac "%%p0.000" (cot 0).
+;; sc mac dinh 0.66 (mat dung); mat cat dung 0.825 (dat *kt-cosmd-sc*). Tag thuoc tinh "+22.00".
+;; Lech goc chu: trai dx=-868*|sx|, phai dx=+38*|sx|, dy=+240*|sx|; layer G-Text, style "Thang - Tieu De", width 0.8.
+;; *** CHUA CHAY THU TRONG ZWCAD: thu 1 moc truoc khi chen hang loat; ten Visibility/tag co the can chinh. ***
+(defun kt:cosmd (x y val side / sc sx e o d a ip)
+  (setq sc (if *kt-cosmd-sc* *kt-cosmd-sc* 0.66)
+        sx (if (= side "L") (- sc) sc))
+  (setq o (vla-InsertBlock *kt-ms* (kt:pt x y) "Coskhac" (float sx) (float sc) (float sc) 0.0))
+  (vla-put-Layer o "G-Others")
+  (foreach d (vlax-invoke o 'GetDynamicBlockProperties)
+    (if (wcmatch (strcase (vla-get-PropertyName d)) "VISIB*")
+      (vla-put-Value d (vlax-make-variant "Mat dung, Mat cat"))))
+  (foreach a (vlax-invoke o 'GetAttributes)
+    (if (= (strcase (vla-get-TagString a)) "+22.00")
+      (progn
+        (vla-put-TextString a val)
+        (vla-put-Layer a "G-Text")
+        (vla-put-StyleName a "Thang - Tieu De")
+        (vla-put-ScaleFactor a 0.8)
+        (vla-put-InsertionPoint a
+          (kt:pt (+ x (* sc (if (= side "L") -868 38))) (+ y (* sc 240)))))))
+  (vlax-vla-object->ename o))
+
 (princ "kt helpers loaded")
